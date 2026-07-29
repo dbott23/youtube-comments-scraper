@@ -1,0 +1,46 @@
+{
+    "title": "YouTube Comments Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "videoUrls": {
+            "title": "Video URLs or IDs",
+            "type": "array",
+            "description": "List of YouTube video URLs or video IDs to scrape comments from. Supports youtube.com/watch?v=..., youtu.be/..., and bare 11-character video IDs.",
+            "editor": "stringList",
+            "prefill": ["https://www.youtube.com/watch?v=dQw4w9WgXcQ"]
+        },
+        "youtubeApiKey": {
+            "title": "YouTube Data API v3 Key",
+            "type": "string",
+            "description": "Your YouTube Data API v3 key. Free to get at console.cloud.google.com — enable 'YouTube Data API v3', create credentials, and paste the key here.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "maxCommentsPerVideo": {
+            "title": "Max comments per video",
+            "type": "integer",
+            "description": "Maximum number of comments to scrape per video (top-level comments + replies if enabled). Max 10,000.",
+            "editor": "number",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "includeReplies": {
+            "title": "Include replies",
+            "type": "boolean",
+            "description": "If enabled, also fetches replies to top-level comments. Each reply counts toward the maxCommentsPerVideo limit.",
+            "default": false
+        },
+        "sortBy": {
+            "title": "Sort comments by",
+            "type": "string",
+            "description": "Order in which comments are returned. 'time' returns newest first; 'relevance' returns most-liked/pinned comments first.",
+            "editor": "select",
+            "enum": ["time", "relevance"],
+            "enumTitles": ["Newest first", "Most relevant first"],
+            "default": "time"
+        }
+    },
+    "required": ["videoUrls", "youtubeApiKey"]
+}

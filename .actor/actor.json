@@ -1,0 +1,39 @@
+{
+    "actorSpecification": 1,
+    "name": "youtube-comments-scraper",
+    "title": "YouTube Comments Scraper",
+    "description": "Scrape comments from any YouTube video using the official YouTube Data API v3. Get comment text, author, likes, publish date, replies, and more — no proxies needed.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "dockerfile": "./Dockerfile",
+    "defaultRunOptions": {
+        "timeoutSecs": 300,
+        "memoryMbytes": 512
+    },
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "views": {
+                "overview": {
+                    "title": "Comments",
+                    "transformation": {
+                        "fields": [
+                            "video_title",
+                            "author",
+                            "text",
+                            "like_count",
+                            "reply_count",
+                            "published_at",
+                            "is_reply",
+                            "video_url"
+                        ]
+                    },
+                    "display": {
+                        "component": "table"
+                    }
+                }
+            }
+        }
+    }
+}
