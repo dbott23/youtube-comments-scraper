@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "YouTube comments",
+    "description": "Scraped YouTube comments, stored in the default dataset.",
+    "properties": {
+        "comments": {
+            "type": "string",
+            "title": "Comments",
+            "description": "All scraped comments with video, author, text, likes, replies and publish date.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
